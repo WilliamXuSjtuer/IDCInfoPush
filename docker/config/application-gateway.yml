@@ -1,0 +1,45 @@
+server:
+  port: 9000
+
+spring:
+  application:
+    name: idc-gateway
+  http:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+  jackson:
+    default-property-inclusion: always
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+  cloud:
+    gateway:
+      routes:
+        - id: idc-admin
+          uri: http://idc-admin:8080
+          predicates:
+            - Path=/auth/**,/system/**,/user/**,/role/**,/menu/**,/dept/**,/idc/**,/tag/**,/search/**,/notification/**,/document/**,/attachment/**,/comment/**,/favorite/**,/score/**,/monitor/**,/maintenance/**,/import/**,/export/**
+        - id: idc-agent
+          uri: http://idc-agent:8082
+          predicates:
+            - Path=/agent/**
+      discovery:
+        locator:
+          enabled: false
+  data:
+    redis:
+      host: redis
+      port: 6379
+      password: ${REDIS_PASSWORD:}
+      database: 0
+
+jwt:
+  secret: ${JWT_SECRET:idc-info-push-secret-key-must-be-at-least-256-bits-long}
+
+logging:
+  level:
+    com.idc: info
+    org.springframework.cloud.gateway: info

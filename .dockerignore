@@ -1,0 +1,42 @@
+# # Git
+# .git
+# .gitignore
+
+# # IDE
+# .vscode
+# .idea
+# *.iml
+
+# # Documentation
+# *.md
+# Request.md
+# 功能实现状态报告.md
+# 部署指南.md
+
+# # Frontend build artifacts (for backend services)
+# idc-admin-ui/node_modules
+# idc-admin-ui/dist
+
+# # Backend build artifacts (for frontend)
+# **/target/
+
+# # Logs
+# logs
+# *.log
+
+# # OS files
+# .DS_Store
+# Thumbs.db
+
+# # SQL scripts (not needed in container)
+# sql
+
+# # Docker files (not needed in context)
+# Dockerfile*
+# docker-compose*.yml
+# .docker
+# docker
+
+# # Environment files
+# .env
+# .env.*
